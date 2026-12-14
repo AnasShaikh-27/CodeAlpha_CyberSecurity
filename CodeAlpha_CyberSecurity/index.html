@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness & Defense Training | CodeAlpha Cybersecurity</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / Banner -->
+        <header class="header">
+            <div class="header-badge">
+                <span class="pulse-dot"></span> CODEALPHA CYBERSECURITY ACADEMY
+            </div>
+            <h1>Phishing Awareness & Social Engineering Defense</h1>
+            <p class="subtitle">Master the art of detecting email spoofs, malicious links, credential harvesters, and social engineering attacks.</p>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="simulator">📧 Phishing Simulator</button>
+                <button class="tab-btn" data-tab="quiz">🧠 Interactive Quiz</button>
+                <button class="tab-btn" data-tab="guide">🛡️ Defense Guide</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- TAB 1: PHISHING SIMULATOR -->
+            <section id="simulator" class="tab-pane active">
+                <div class="pane-header">
+                    <h2>Interactive Email Inspection Lab</h2>
+                    <p>Select an email below, analyze the headers, and inspect the red flags to train your detection skills.</p>
+                </div>
+
+                <div class="simulator-layout">
+                    <!-- Email Selector Sidebar -->
+                    <div class="email-list">
+                        <h3>Inbox Samples</h3>
+                        
+                        <div class="email-card active" data-email="phish1">
+                            <span class="tag tag-danger">PHISHING</span>
+                            <div class="email-sender">IT Support Desk &lt;admin@corpp-update-sec.com&gt;</div>
+                            <div class="email-subject">URGENT: Password Expiration Notice - Action Required</div>
+                            <div class="email-preview">Your corporate Office 365 password expires in 2 hours...</div>
+                        </div>
+
+                        <div class="email-card" data-email="legit1">
+                            <span class="tag tag-success">LEGITIMATE</span>
+                            <div class="email-sender">HR Department &lt;hr@company.com&gt;</div>
+                            <div class="email-subject">Quarterly All-Hands Meeting Agenda</div>
+                            <div class="email-preview">Hi Team, attached is the agenda for tomorrow's meeting...</div>
+                        </div>
+
+                        <div class="email-card" data-email="phish2">
+                            <span class="tag tag-danger">PHISHING</span>
+                            <div class="email-sender">Payroll Services &lt;payroll-notification@payro11-portal.net&gt;</div>
+                            <div class="email-subject">Direct Deposit Failure - Update Payment Info</div>
+                            <div class="email-preview">We were unable to process your recent salary transaction...</div>
+                        </div>
+                    </div>
+
+                    <!-- Email Detail Viewer -->
+                    <div class="email-viewer card">
+                        <div class="email-header-details">
+                            <div class="header-line"><span class="hdr-lbl">From:</span> <span id="view-from"></span></div>
+                            <div class="header-line"><span class="hdr-lbl">To:</span> <span id="view-to">you@company.com</span></div>
+                            <div class="header-line"><span class="hdr-lbl">Date:</span> <span id="view-date">Today, 09:14 AM</span></div>
+                            <div class="header-line"><span class="hdr-lbl">Subject:</span> <strong id="view-subject"></strong></div>
+                        </div>
+
+                        <div class="email-body-content" id="view-body">
+                            <!-- Injected dynamically -->
+                        </div>
+
+                        <div class="red-flags-panel">
+                            <h3>🔍 Security Audit & Red Flag Analysis</h3>
+                            <ul id="view-redflags" class="flags-list">
+                                <!-- Injected dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INTERACTIVE QUIZ -->
+            <section id="quiz" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Phishing Defense Assessment Quiz</h2>
+                    <p>Test your knowledge against real-world social engineering scenarios.</p>
+                </div>
+
+                <div class="quiz-container card">
+                    <div class="quiz-progress">
+                        <span id="quiz-progress-text">Question 1 of 4</span>
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                    </div>
+
+                    <div id="quiz-box">
+                        <h3 id="quiz-question" class="quiz-question">Loading Question...</h3>
+                        <div id="quiz-options" class="options-grid"></div>
+                        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+                        <button id="next-btn" class="btn btn-primary hidden">Next Question →</button>
+                    </div>
+
+                    <div id="quiz-results" class="quiz-results hidden">
+                        <div class="score-badge" id="score-badge">🏆 100%</div>
+                        <h2>Assessment Completed!</h2>
+                        <p id="score-summary"></p>
+                        <button id="restart-quiz-btn" class="btn btn-secondary">Retake Quiz</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: DEFENSE GUIDE -->
+            <section id="guide" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Phishing Prevention & Incident Response Guide</h2>
+                    <p>Best practices for enterprise cybersecurity defense and threat mitigation.</p>
+                </div>
+
+                <div class="guide-grid">
+                    <div class="card guide-card">
+                        <div class="guide-icon">🔎</div>
+                        <h3>1. Email Header Verification</h3>
+                        <p>Always inspect the actual sending address (Sender Domain vs Display Name). Cybercriminals often use typosquatted domain names like <code>@paypa1.com</code> or <code>@amaz0n-security.org</code>.</p>
+                    </div>
+
+                    <div class="card guide-card">
+                        <div class="guide-icon">🔗</div>
+                        <h3>2. Hover Before Clicking</h3>
+                        <p>Hover over hyperlinks before opening them to verify the true URL destination. Look out for unexpected IP addresses, URL shorteners, or deceptive subdomains.</p>
+                    </div>
+
+                    <div class="card guide-card">
+                        <div class="guide-icon">🚨</div>
+                        <h3>3. Beware Artificial Urgency</h3>
+                        <p>Attacks frequently rely on psychological pressure ("Account suspended in 24 hours!", "Wire transfer urgent"). Always pause and verify through an independent channel.</p>
+                    </div>
+
+                    <div class="card guide-card">
+                        <div class="guide-icon">🔑</div>
+                        <h3>4. Enforce Multi-Factor Auth</h3>
+                        <p>Always enable hardware-backed or authenticator app Multi-Factor Authentication (MFA). MFA drastically reduces the impact of compromised credentials.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>CodeAlpha Cybersecurity Internship Project &copy; 2026 | Task 2: Phishing Awareness Training | Developed by <strong>Raja Muhammad Ismail</strong></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
