@@ -1,0 +1,60 @@
+[
+    {
+        "id": "NIDS-1001",
+        "name": "HTTP SQL Injection Attempt",
+        "category": "WEB_ATTACK",
+        "severity": "HIGH",
+        "protocol": "TCP",
+        "dest_port": 80,
+        "pattern": "(UNION\\s+SELECT|SELECT\\s+.*\\s+FROM|OR\\s+1=1|DROP\\s+TABLE|'\\s*OR\\s*')",
+        "description": "SQL Injection attack signature detected in HTTP payload traffic."
+    },
+    {
+        "id": "NIDS-1002",
+        "name": "HTTP Cross-Site Scripting (XSS) Attack",
+        "category": "WEB_ATTACK",
+        "severity": "MEDIUM",
+        "protocol": "TCP",
+        "dest_port": 80,
+        "pattern": "(<script.*?>|javascript:|onload\\s*=|onerror\\s*=)",
+        "description": "Potential Cross-Site Scripting (XSS) script tag injection detected in HTTP payload."
+    },
+    {
+        "id": "NIDS-1003",
+        "name": "SSH Brute-Force Connection Attempt",
+        "category": "BRUTE_FORCE",
+        "severity": "HIGH",
+        "protocol": "TCP",
+        "dest_port": 22,
+        "threshold": {
+            "count": 5,
+            "seconds": 10
+        },
+        "description": "High rate of connection attempts to SSH service port 22 detected."
+    },
+    {
+        "id": "NIDS-1004",
+        "name": "TCP Port Scan Sweep Detected",
+        "category": "RECONNAISSANCE",
+        "severity": "MEDIUM",
+        "protocol": "TCP",
+        "threshold": {
+            "unique_ports": 10,
+            "seconds": 5
+        },
+        "description": "Single source IP attempting connections to multiple distinct ports in a short interval."
+    },
+    {
+        "id": "NIDS-1005",
+        "name": "SYN Flood Denial of Service (DoS)",
+        "category": "DOS_ATTACK",
+        "severity": "CRITICAL",
+        "protocol": "TCP",
+        "flags": "S",
+        "threshold": {
+            "count": 20,
+            "seconds": 3
+        },
+        "description": "Abnormal volume of TCP SYN packets received without handshake completions."
+    }
+]
